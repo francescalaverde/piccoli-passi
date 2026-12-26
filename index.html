@@ -1,0 +1,91 @@
+<!doctype html><html lang=it><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Piccoli passi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f3;color:#193850;font:18px system-ui}main{max-width:820px;margin:auto;padding:16px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:800;letter-spacing:1px}section{background:white;border-radius:26px;padding:clamp(14px,4vw,36px);text-align:center;margin:15px auto;box-shadow:0 6px 24px #204a5710}button,select{font:inherit;color:inherit;background:white;border:2px solid #c5dcd9;border-radius:16px;padding:12px;cursor:pointer}button:enabled:hover,button:focus-visible{border-color:#107569;background:#edfafa;color:#183852}button:disabled{cursor:default}b,button{font-weight:700}.go{background:#126e66;color:white;padding:16px 32px;border:none}h1{font-size:clamp(26px,4vw,36px);margin:18px 0}p{line-height:1.55}small,summary{font-size:15px}summary{cursor:pointer}details{text-align:left;padding:15px}article{font-size:clamp(22px,4vw,32px);line-height:1.45;background:#eff5f3;padding:16px;border-radius:18px}.row button{flex:1;min-height:110px;font-size:clamp(20px,4vw,30px)}.track{background:#ddeae9;border-radius:12px;overflow:hidden;height:12px;margin:12px 0}.track div{background:#13897b;height:100%}.grid{display:grid;grid-template-columns:repeat(3,1fr);width:min(240px,100%);margin:12px auto;gap:4px}.grid span{background:#eff4f7;border-radius:10px;font: bold 44px/76px system-ui;height:76px}.icon{font-size:56px}.ok{background:#d7f4df;border-color:#228859}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:24px auto}.days span{padding:9px 0;border-radius:9px;background:#edf1f4}.days .now{background:#ffcf74}.days .done{background:#bce5da}#cue{min-height:32px;margin:10px 0;font-weight:700;color:#925117}table{width:100%;font-size:14px;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #ccc}header button{font-size:14px;padding:8px} @media(max-height:650px){section,main{padding:8px;margin:4px auto}.grid span{height:56px;line-height:56px}.row button{min-height:75px}h1{margin:6px}}
+.grid span,.tile{display:grid;place-items:center}.tile svg,.grid svg{width:min(52px,13vw);height:min(52px,13vw)}.row:has(.tile){gap:6px}.row .tile{padding:2px;min-height:74px}.grid span{height:clamp(54px,9vh,74px)}.review{position:sticky;top:0;background:#eff5f3;padding:10px 0;z-index:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.review button{padding:6px 10px}.review .current{background:#126e66;color:white}h2{font-size:20px}hr{border:0;border-top:1px solid #dae7e5;margin:26px 0}article{font-size:clamp(20px,3vw,27px)}</style>
+<main><header><span>⛵ PICCOLI PASSI</span><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">Schermo intero</button></header><div id="app"></div></main>
+<script>
+const data=`Lia porta una mela al parco. La lava alla fontana e poi la mangia.|Dove lava la mela?|Alla fontana|A casa|Che cosa fa prima di mangiarla?|La lava|La taglia|Che cosa indica «la» in «la lava»?|La mela|La fontana|Prima di mangiare la mela, Lia…
+Leo tira la palla in giardino. La palla finisce sotto la siepe. Leo si china e la prende.|Dove finisce la palla?|Sotto la siepe|Dietro il cancello|Quando si china Leo?|Dopo il tiro|Prima del tiro|Perché si china?|Per recuperare la palla|Per tirare più forte|Leo si china perché…
+Il gatto dorme sul letto. Suona il campanello. Il gatto si sveglia e corre sotto il letto.|Dove dormiva il gatto?|Sul letto|Sotto il letto|Che cosa lo sveglia?|Il campanello|La sveglia|Dove si trova alla fine?|Sotto il letto|Sul letto|Quando sente il campanello, il gatto…
+Mia raccoglie due fiori. Dà il fiore rosso al papà e tiene quello giallo.|Quale fiore riceve il papà?|Il rosso|Il giallo|Chi tiene il fiore giallo?|Mia|Il papà|Quanti fiori restano a Mia?|Uno|Due|Mia tiene il fiore giallo e…
+Nico vuole andare al parco in bici. La ruota è sgonfia. Nico lascia la bici a casa e va a piedi.|Come voleva andare al parco?|In bici|A piedi|Dove resta la bici?|A casa|Al parco|Perché Nico cambia idea?|La ruota è sgonfia|Il parco è chiuso|Nico va a piedi perché…
+Il nonno taglia il pane. Ada mette le fette in un cestino e lo porta in tavola.|Chi prepara le fette?|Il nonno|Ada|Che cosa porta Ada in tavola?|Il cestino|Il coltello|Che cosa fa Ada prima di portare il cestino?|Lo riempie|Lo svuota|Dopo che il nonno ha tagliato il pane, Ada…
+Dal ponte Elia vede un pesce. Mostra il pesce a Nina, ma il pesce si nasconde tra i sassi prima che lei riesca a vederlo.|Da dove guarda Elia?|Dal ponte|Dai sassi|Chi è «lei»?|Nina|Elia|Perché Nina non vede il pesce?|Si è già nascosto|È ancora sul ponte|Nina non vede il pesce perché…
+Eva esce con l’ombrello aperto. Quando arriva a scuola ha smesso di piovere. Eva chiude l’ombrello e lo lascia all’ingresso.|Com’è l’ombrello quando Eva esce?|Aperto|Chiuso|Che cosa lascia all’ingresso?|L’ombrello|Lo zaino|Quando ha già smesso di piovere?|All’arrivo a scuola|Solo a fine giornata|Eva chiude l’ombrello perché…
+Luca trova un guanto in tasca. Cerca l’altro nello zaino, ma non c’è. La mamma lo trova sotto la panca.|Dov’è il primo guanto?|In tasca|Sotto la panca|Dove cerca Luca senza successo?|Nello zaino|Sotto la panca|Chi trova il guanto che manca?|La mamma|Luca|Luca cerca nello zaino, ma…
+Nina sale sul bus con il papà. Il papà si siede. Nina resta in piedi finché una signora scende e libera un posto.|Chi si siede per primo?|Il papà|Nina|Chi lascia un posto libero?|La signora|Il papà|Che cosa può fare ora Nina?|Sedersi|Liberare il suo posto|Nina può sedersi perché…
+Teo spera di ricevere una macchinina blu. Apre il pacco e ne trova una rossa. Sorride e la fa correre sul tappeto.|Quale colore desiderava Teo?|Blu|Rosso|Quale macchinina corre sul tappeto?|Quella rossa|Quella blu|Da cosa capisci che il regalo gli piace?|Sorride e ci gioca|Guarda il pacco|Teo voleva una macchinina blu, invece…
+Anna ha un solo biscotto. Max le chiede se può assaggiarlo. Anna lo spezza e gli porge una metà.|Chi chiede di assaggiare il biscotto?|Max|Anna|A chi si riferisce «gli» in «gli porge»?|A Max|Ad Anna|Perché Anna spezza il biscotto?|Per dividerlo con Max|Per mangiarlo tutto|Anna dà metà biscotto a Max e…
+Ivo urta il bicchiere e il succo si rovescia. Prima di asciugare il tavolo, Ivo sposta il quaderno per non bagnarlo.|Che cosa si rovescia?|Il succo|Il quaderno|Che cosa fa prima Ivo dopo l’incidente?|Sposta il quaderno|Asciuga il tavolo|Che cosa vuole tenere asciutto?|Il quaderno|Il bicchiere|Ivo sposta il quaderno prima di…
+Papà cerca la chiave nella borsa. Ada solleva un libro e la vede sul tavolo. Senza dire nulla, la mette nella mano di papà.|Dove pensava di trovarla papà?|Nella borsa|Sotto il libro|Che cosa nascondeva la chiave?|Il libro|La borsa|Chi ha la chiave alla fine?|Papà|Ada|Papà cerca nella borsa, ma Ada…`.split('\n').map(x=>x.split('|'))
+function item(d,i){
+let a=data[d],oral=i===4,icons=i===0
+let rules=[[0,1,5],[1,0,5],[2,1,5],[0,3,5],[3,2,5],[2,0,6],[1,3,7],[3,1,8],[0,2,9],[2,3,10],[3,2,11],[2,3,8],[3,2,9],[2,3,11]][d]
+let gap=[8,4,6,2,7,5,3,1,4,8,2,6,5,4][d]
+function attributes(k){
+let r=Math.floor(k/3),c=k%3,z=[c,r,(r+c)%3,(r+3-c)%3,0,1,c%2,r%2,(r+c)%2,+(r===c),+(r+c===2),+((r+c)%3===1)]
+return [(z[rules[0]]+d)%3,(z[rules[1]]+Math.floor(d/2))%3,z[rules[2]]]}
+function draw([f,h,b]){
+let shape=['<circle cx="30" cy="30" r="28"/>','<path d="M30 2L59 56H1Z"/>','<rect x="4" y="4" width="52" height="52" rx="3"/>'][f]
+return '<svg viewBox="0 0 60 60" aria-label="'+['cerchio','triangolo','quadrato'][f]+' '+['blu','arancione','verde'][h]+(b?' grande':' piccolo')+'"><g fill="'+['#264bad','#cf520d','#008366'][h]+'" transform="'+(b?'scale(1)':'translate(15 15) scale(.5)')+'">'+shape+'</g></svg>'}
+let cells=Array.from({length:9},(_,k)=>k===gap?'?':draw(attributes(k)))
+let [f,h,b]=attributes(gap),pool=[[f,h,b],[(f+1)%3,h,b],[f,(h+1)%3,b],d<5?[(f+2)%3,(h+2)%3,b]:[f,h,1-b]].map(draw)
+let tasks=`Che cosa indica «la» in «la lava»?|La mela|La fontana|Completa a voce.|Prima di mangiare la mela, Lia…
+Scegli il titolo più adatto.|La palla sotto la siepe|La corsa nel bosco|Spiega perché.|Perché Leo si china?
+È vero che il gatto dorme ancora quando corre sotto il letto?|No|Sì|Racconta in ordine.|Prima il gatto dorme. Poi…
+Quale frase è giusta?|Mia tiene il fiore giallo.|Mia tiene il fiore rosso.|Fai parlare Mia.|Cosa dice Mia al papà mentre gli dà il fiore?
+Completa «Nico va a piedi perché…»|la ruota è sgonfia.|il parco è chiuso.|Proponi una soluzione.|Cosa serve a Nico per gonfiare la ruota?
+Quale ordine è corretto?|Taglia → riempie → porta|Riempie → taglia → porta|Usa «dopo».|Dopo che il nonno ha tagliato il pane, Ada…
+Perché Nina non vede il pesce?|Si è già nascosto.|Nina è sott’acqua.|Fai parlare Elia.|Come spieghi a Nina dove si è nascosto il pesce?
+Scegli la frase che ha lo stesso significato di «ha smesso di piovere».|Non piove più.|Piove più forte.|Immagina cosa succede.|Se all’uscita piove di nuovo, Eva…
+Quale frase contiene un errore?|Luca trova il secondo guanto nello zaino.|La mamma trova il secondo guanto sotto la panca.|Correggi la frase.|«La mamma trova il guanto sul tavolo.»
+Che cosa può fare ora Nina?|Sedersi|Cedere il suo posto|Spiega il motivo.|Prima Nina era in piedi perché…
+Quale indizio fa capire che il regalo piace a Teo?|Sorride e ci gioca.|Apre il pacco.|Usa «invece».|Teo voleva una macchinina blu, invece…
+Che cosa significa «gli porge una metà»?|Dà metà biscotto a Max.|Riceve metà biscotto da Max.|Fai parlare Max.|Come chiedi ad Anna un pezzo di biscotto?
+Che cosa sarebbe potuto succedere senza spostare il quaderno?|Si sarebbe bagnato.|Si sarebbe asciugato.|Completa con lo scopo.|Ivo sposta il quaderno per…
+Scegli il riassunto giusto.|Ada trova la chiave e la dà a papà.|Papà trova la chiave e la dà ad Ada.|Racconta con due frasi.|Che cosa cerca papà? Come lo aiuta Ada?`.split('\n')[d].split('|')
+let q=['Quale figura manca?',a[1],a[4],tasks[0],tasks[3]][i]
+let options=[pool,a.slice(2,4),a.slice(5,7),tasks.slice(1,3),['Pertinente','Altro']][i]
+let right=Number('01011001101001011100101001101011001011000101100110100101'[4*d+i])||0
+if(icons){right=[2,0,3,1,2,3,0,1,3,0,2,1,0,3][d];options.splice(right,0,options.shift())}else if(right&&!oral)options.reverse()
+let model=icons?'<div class=grid>'+cells.map(c=>'<span style="color:'+(c==='?'?'#ac5700':'#206994')+'">'+c+'</span>').join('')+'</div>':'<article>'+(oral?tasks[4]:a[0])+'</article>'
+return {icons,oral,q,options,right,model}}
+const key='passi14varie', date=()=>new Date().toDateString(), app=document.querySelector('#app')
+let s,timer,locked=false
+try{s=JSON.parse(localStorage.getItem(key))||{r:[],time:30};save()}catch{app.innerText='Apri il file in un browser con salvataggio locale attivo.';throw Error()}
+function save(){localStorage.setItem(key,JSON.stringify(s))}
+const names=['Matrice','Storia 1','Storia 2','Storia 3','A voce']
+function home(){
+let n=s.r.length,d=Math.floor(n/5),stop=s.last===date()||d===14
+app.innerHTML='<section><div class="icon">⛵</div><h1>'+(d===14?'Viaggio completato!':stop?'Per oggi hai finito!':'Giorno '+(d+1))+'</h1><p>'+(stop?d+' tappe su 14 completate.':'Matrice • Leggi • Scegli • Ragiona • Parla')+'</p><div class="days">'+Array.from({length:14},(_,i)=>'<span class="'+(i<d?'done':i===d&&!stop?'now':'')+'">'+(i+1)+'</span>').join('')+'</div>'+(stop?'': '<button class="go" onclick="run()">'+(n%5?'Continua':'Partiamo')+'</button>')+'</section><details><summary>Per l’adulto · tempi e risultati</summary><p>Avvia quando il bambino è pronto. Se serve, leggi tu la storia e le domande. Il tempo comprende la lettura. A metà tempo compare un invito senza suggerire la risposta. Lascia che provi prima di suggerire. Nella quinta prova ascolta e registra tu ciò che dice. Accetta anche una parola pertinente.</p>Tempo per prova <select onchange="s.time=+this.value;save()">'+[15,20,25,30,40,60].map(v=>'<option '+(s.time===v?'selected':'')+' value="'+v+'">'+v+' s</option>').join('')+'</select><p>Una tappa al giorno. Usa sempre lo stesso file, nello stesso browser e profilo. Se chiudi durante una prova il tempo continua. I tempi indicano il clic, compreso quello dell’adulto nella prova orale. Il richiamo è quello dell’app. Eventuali aiuti esterni non vengono rilevati.</p><table><tr><th>G.</th><th>Prova</th><th>Esito</th><th>Sec.</th><th>Richiamo</th></tr>'+s.r.map((r,i)=>'<tr><td>'+(1+Math.floor(i/5))+'</td><td>'+names[i%5]+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table></details>'}
+function run(){
+clearInterval(timer);locked=false
+let n=s.r.length,d=Math.floor(n/5),i=n%5
+if(d>=14||s.last===date())return home()
+let {icons,oral,q,options,right,model}=item(d,i)
+if(!s.active){s.active={start:Date.now(),limit:s.time};save()}
+let {start,limit}=s.active
+app.innerHTML='<section><div class=row><b>Giorno '+(d+1)+' · '+(i+1)+' di 5</b><b id=sec></b></div><div class=track><div id=bar></div></div>'+model+'<h1>'+q+'</h1>'+(oral?'<small>L’adulto indica l’esito</small>':'')+'<div class=row id=answers>'+options.map(v=>'<button '+(icons?'class=tile':'')+'>'+v+'</button>').join('')+'</div><div id=cue></div></section>'
+let buttons=[...app.querySelectorAll('#answers button')],cue=app.querySelector('#cue'),hint=false
+function finish(k){
+if(locked)return;if(localStorage.getItem(key)!==JSON.stringify(s))return location.reload()
+locked=true;clearInterval(timer)
+let elapsed=Math.max(0,(Date.now()-start)/1000)
+if(elapsed>=limit)k=-1
+let result=k<0?'Scaduta':oral?options[k]:k===right?'Corretta':'Errata'
+s.r.push([result,Math.min(elapsed,limit).toFixed(1),hint?'Sì':'No']);delete s.active;if(oral)s.last=date();save()
+buttons.forEach((b,j)=>{b.disabled=true;if(!oral&&j===right)b.className='ok'})
+cue.textContent=oral?'Prova finita':k===right?'Esatto!':'Guarda la risposta in verde.'
+setTimeout(()=>{if(document.hidden)home();else run()},1800)}
+function tick(){
+let left=limit-(Date.now()-start)/1000
+if(left<=0)return finish(-1)
+app.querySelector('#bar').style.width=100*left/limit+'%';app.querySelector('#sec').textContent=Math.ceil(left)+' s'
+if(!hint&&left<=limit/2){hint=true;cue.textContent=oral?'Prova a rispondere.':'Ora tocca a te. Scegline una.'}}
+buttons.forEach((b,j)=>b.onclick=()=>finish(j))
+timer=setInterval(tick,100);tick()
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+window.addEventListener('storage',e=>{if(e.key===key)location.reload()})
+s.active?run():home()
+</script></html>
